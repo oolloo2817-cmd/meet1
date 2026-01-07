@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>펀펀딩 일일 업무 팩트시트 - 2026.01.06</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+        .editable {
+            cursor: text;
+            transition: background-color 0.2s;
+        }
+        .editable:hover {
+            background-color: #fef3c7;
+            outline: 2px dashed #fbbf24;
+        }
+        .editable:focus {
+            background-color: #fef3c7;
+            outline: 2px solid #f59e0b;
+        }
+        .edit-mode-banner {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        @media print {
+            .edit-mode-banner { display: none; }
+            .editable:hover { background-color: transparent; outline: none; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 p-6">
+    <!-- Edit Mode Banner -->
+    <div class="edit-mode-banner">
+        <div class="bg-white rounded-lg shadow-lg p-4 border-2 border-blue-500">
+            <div class="flex items-center gap-3">
+                <label class="flex items-center cursor-pointer">
+                    <input type="checkbox" id="editModeToggle" class="mr-2 w-5 h-5">
+                    <span class="font-semibold text-gray-700">편집 모드</span>
+                </label>
+                <button onclick="saveToFile()" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 text-sm font-semibold">
+                    💾 저장
+                </button>
+                <button onclick="window.print()" class="px-4 py-2 bg-gray-600 text-white rounded hover:bg-gray-700 text-sm font-semibold">
+                    🖨️ 인쇄
+                </button>
+            </div>
+            <div class="mt-2 text-xs text-gray-500">
+                💡 편집 모드 활성화 시 텍스트를 클릭하여 수정 가능
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto">
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-blue-900 to-blue-700 text-white rounded-lg shadow-lg p-8 mb-6">
+            <div class="flex justify-between items-start">
+                <div>
+                    <h1 class="text-3xl font-bold mb-2">펀펀딩(Funfunding)</h1>
+                    <h2 class="text-xl font-semibold">일일 업무 팩트시트</h2>
+                </div>
+                <div class="text-right">
+                    <div class="bg-white text-blue-900 px-4 py-2 rounded-lg font-bold">
+                        2026년 1월 6일 (월)
+                    </div>
+                </div>
+            </div>
+            <div class="mt-6 grid grid-cols-2 gap-4 text-sm">
+                <div>
+                    <span class="font-semibold">회의 시간:</span> 오전 10:30
+                </div>
+                <div>
+                    <span class="font-semibold">참석자:</span> 문현준 과장, 문현석 과장
+                </div>
+                <div class="col-span-2">
+                    <span class="font-semibold">핵심 안건:</span> 가입회원 이탈 방지 프로세스 및 시스템 개선
+                </div>
+            </div>
+        </div>
+
+        <!-- 주요 현안 -->
+        <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+            <h3 class="text-2xl font-bold text-blue-900 mb-4 border-b-2 border-blue-900 pb-2">
+                📋 주요 현안 (Issue & Decision)
+            </h3>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm">
+                    <thead>
+                        <tr class="bg-blue-50">
+                            <th class="border border-gray-300 px-4 py-3 text-left font-semibold w-24">구분</th>
+                            <th class="border border-gray-300 px-4 py-3 text-left font-semibold w-48">이슈</th>
+                            <th class="border border-gray-300 px-4 py-3 text-left font-semibold">논의내용</th>
+                            <th class="border border-gray-300 px-4 py-3 text-left font-semibold w-48">결정사항</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="hover:bg-gray-50">
+                            <td class="border border-gray-300 px-4 py-3 font-semibold bg-red-50">회원관리</td>
+                            <td class="border border-gray-300 px-4 py-3">가입 중단자 상당수 존재</td>
+                            <td class="border border-gray-300 px-4 py-3">
+                                <strong>현황:</strong> 가입 프로세스 중 이탈하는 사용자 다수<br>
+                                <strong>원인:</strong> 비대면 인증 과정의 복잡성 및 오류<br>
+                                <strong>손실:</strong> 잠재 고객 상실 → 회원 증대 목표 달성 저해
+                            </td>
+                            <td class="border border-gray-300 px-4 py-3">
+                                <span class="inline-block bg-green-100 text-green-800 px-2 py-1 rounded text-xs font-semibold mb-1">결정</span><br>
+                                최근 3개월 이내 가입 중단자 대상 재유치 캠페인 실시
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="border border-gray-300 px-4 py-3 font-semibold bg-red-50">회원관리</td>
+                            <td class="border border-gray-300 px-4 py-3">가입 중단 원인 파악 어려움</td>
+                            <td class="border border-gray-300 px-4 py-3">
+                                <strong>문제:</strong> 관리자 페이지에서 구체적 오류 원인 미표시<br>
+                                • 신분증 인식 실패인지<br>
+                                • 계좌 오류인지<br>
+                                • 기타 시스템 오류인지 알 수 없음<br>
+                                <strong>결과:</strong> 고객 응대 시 매번 페이게이트에 전화 문의 필요 (비효율)
+                            </td>
+                            <td class="border border-gray-300 px-4 py-3">
+                                <span class="inline-block bg-orange-100 text-orange-800 px-2 py-1 rounded text-xs font-semibold mb-1">요청</span><br>
+                                페이게이트에 구체적 오류 코드값 공유 요청
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="border border-gray-300 px-4 py-3 font-semibold bg-blue-50">시스템</td>
+                            <td class="border border-gray-300 px-4 py-3">가입 시도 실시간 감지 불가</td>
+                            <td class="border border-gray-300 px-4 py-3">
+                                <strong>기회 손실:</strong> 가입 중단 즉시 해피콜 불가능<br>
+                                <strong>필요성:</strong> 실시간 알림으로 이탈 방지 골든타임 확보<br>
+                                <strong>제안:</strong> 슬랙 등 메신저 연동 알림 시스템
+                            </td>
+                            <td class="border border-gray-300 px-4 py-3">
+                                <span class="inline-block bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs font-semibold mb-1">개발 검토</span><br>
+                                실시간 가입 알림 기능 구현
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="border border-gray-300 px-4 py-3 font-semibold bg-purple-50">UX</td>
+                            <td class="border border-gray-300 px-4 py-3">인증 문자를 피싱으로 오인</td>
+                            <td class="border border-gray-300 px-4 py-3">
+                                <strong>사례:</strong> 사용자가 정상 인증 URL을 스팸/피싱으로 판단하여 클릭하지 않음<br>
+                                <strong>원인:</strong> 화면상 사전 안내 문구 부재<br>
+                                <strong>결과:</strong> 가입 프로세스 중단
+                            </td>
+                            <td class="border border-gray-300 px-4 py-3">
+                                <span class="inline-block bg-purple-100 text-purple-800 px-2 py-1 rounded text-xs font-semibold mb-1">개선</span><br>
+                                "인증 문자 발송됨, 링크 클릭 필요" 안내 문구 추가
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="border border-gray-300 px-4 py-3 font-semibold bg-yellow-50">특이사례</td>
+                            <td class="border border-gray-300 px-4 py-3">유현주 고객 가입 실패</td>
+                            <td class="border border-gray-300 px-4 py-3">
+                                <strong>상황:</strong> 인증 진행 중 중단<br>
+                                <strong>원인:</strong> 계좌 정지 상태 (보이스피싱 등 범죄 연루 의심)<br>
+                                <strong>대응:</strong> 계좌 변경 유도 등 우회 인증 방법 안내 필요
+                            </td>
+                            <td class="border border-gray-300 px-4 py-3">
+                                <span class="inline-block bg-yellow-100 text-yellow-800 px-2 py-1 rounded text-xs font-semibold mb-1">개별 처리</span><br>
+                                고객 접촉 후 대체 계좌로 재인증 유도
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="border border-gray-300 px-4 py-3 font-semibold bg-teal-50">법인영업</td>
+                            <td class="border border-gray-300 px-4 py-3">닥터지엠 제휴 미온적 반응</td>
+                            <td class="border border-gray-300 px-4 py-3">
+                                <strong>제안 내용:</strong><br>
+                                • 대상: 의사 등 고액 자산가<br>
+                                • 규모: 약 10억 원 포트폴리오 투자<br>
+                                • 구조: 사모사채 발행 통한 구조화 상품<br>
+                                <strong>현황:</strong> 지속 미팅 중이나 적극성 부족
+                            </td>
+                            <td class="border border-gray-300 px-4 py-3">
+                                <span class="inline-block bg-teal-100 text-teal-800 px-2 py-1 rounded text-xs font-semibold mb-1">진행 중</span><br>
+                                설득 지속, 추가 인센티브 검토 필요
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 실행 과제 -->
+        <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+            <h3 class="text-2xl font-bold text-blue-900 mb-4 border-b-2 border-blue-900 pb-2">
+                ✅ 실행 과제 (To-Do)
+            </h3>
+            
+            <div class="space-y-3">
+                <div class="flex items-start p-4 border-l-4 border-red-500 bg-red-50 rounded">
+                    <div class="flex-shrink-0 mr-4">
+                        <span class="inline-block bg-red-600 text-white px-3 py-1 rounded-full text-xs font-bold">우선순위 1</span>
+                    </div>
+                    <div class="flex-grow">
+                        <h4 class="font-bold text-gray-900 mb-1">[마케팅] 가입 중단자 재유치 캠페인</h4>
+                        <p class="text-sm text-gray-700 mb-2">최근 3개월 이내 가입 중단자 대상 안내 문자 발송 및 유선 해피콜 실시</p>
+                        <div class="flex gap-4 text-xs">
+                            <span><strong>담당:</strong> 문현준 과장</span>
+                            <span><strong>마감:</strong> 1월 중순</span>
+                            <span class="px-2 py-1 bg-white rounded border border-gray-300">
+                                <input type="checkbox" class="mr-1"> 진행 중
+                            </span>
+                        </div>
+                        <div class="mt-2 text-xs bg-white p-2 rounded border border-red-300">
+                            <strong>근거:</strong> 오래된 데이터는 실효성 낮음 → 최근 3개월 데이터부터 우선 처리하여 전환율 극대화
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-start p-4 border-l-4 border-orange-500 bg-orange-50 rounded">
+                    <div class="flex-shrink-0 mr-4">
+                        <span class="inline-block bg-orange-600 text-white px-3 py-1 rounded-full text-xs font-bold">우선순위 2</span>
+                    </div>
+                    <div class="flex-grow">
+                        <h4 class="font-bold text-gray-900 mb-1">[개발/기획] 페이게이트 오류 코드값 공유 요청</h4>
+                        <p class="text-sm text-gray-700 mb-2">구체적인 오류 원인(신분증 인식 실패, 계좌 오류 등) 파악을 위한 API 응답값 개선 요청</p>
+                        <div class="flex gap-4 text-xs">
+                            <span><strong>담당:</strong> 문현석 과장</span>
+                            <span><strong>마감:</strong> 1월 중순</span>
+                            <span class="px-2 py-1 bg-white rounded border border-gray-300">
+                                <input type="checkbox" class="mr-1"> 미착수
+                            </span>
+                        </div>
+                        <div class="mt-2 text-xs bg-white p-2 rounded border border-orange-300">
+                            <strong>근거:</strong> 매번 전화 문의하는 비효율 제거 → 고객 응대 시간 단축 및 정확도 향상
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-start p-4 border-l-4 border-blue-500 bg-blue-50 rounded">
+                    <div class="flex-shrink-0 mr-4">
+                        <span class="inline-block bg-blue-600 text-white px-3 py-1 rounded-full text-xs font-bold">우선순위 3</span>
+                    </div>
+                    <div class="flex-grow">
+                        <h4 class="font-bold text-gray-900 mb-1">[개발/기획] 실시간 가입 알림 기능 구현</h4>
+                        <p class="text-sm text-gray-700 mb-2">회원 가입 시도 시 슬랙 등으로 실시간 알림 → 중단 시 즉시 해피콜 프로세스 구축</p>
+                        <div class="flex gap-4 text-xs">
+                            <span><strong>담당:</strong> 문현석 과장</span>
+                            <span><strong>마감:</strong> 1월 말</span>
+                            <span class="px-2 py-1 bg-white rounded border border-gray-300">
+                                <input type="checkbox" class="mr-1"> 검토 중
+                            </span>
+                        </div>
+                        <div class="mt-2 text-xs bg-white p-2 rounded border border-blue-300">
+                            <strong>근거:</strong> 가입 중단 골든타임 확보 → 즉각 개입으로 이탈률 최소화
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-start p-4 border-l-4 border-purple-500 bg-purple-50 rounded">
+                    <div class="flex-shrink-0 mr-4">
+                        <span class="inline-block bg-purple-600 text-white px-3 py-1 rounded-full text-xs font-bold">우선순위 4</span>
+                    </div>
+                    <div class="flex-grow">
+                        <h4 class="font-bold text-gray-900 mb-1">[웹사이트] 인증 안내 문구 추가</h4>
+                        <p class="text-sm text-gray-700 mb-2">화면에 "인증 문자가 발송되며, 해당 링크를 클릭해야 한다" 명확한 안내 추가</p>
+                        <div class="flex gap-4 text-xs">
+                            <span><strong>담당:</strong> 미정 (개발팀)</span>
+                            <span><strong>마감:</strong> 1월 중순</span>
+                            <span class="px-2 py-1 bg-white rounded border border-gray-300">
+                                <input type="checkbox" class="mr-1"> 미착수
+                            </span>
+                        </div>
+                        <div class="mt-2 text-xs bg-white p-2 rounded border border-purple-300">
+                            <strong>근거:</strong> 피싱 오인 방지 → 사용자 혼란 제거로 가입 완료율 향상
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-start p-4 border-l-4 border-green-500 bg-green-50 rounded">
+                    <div class="flex-shrink-0 mr-4">
+                        <span class="inline-block bg-green-600 text-white px-3 py-1 rounded-full text-xs font-bold">우선순위 5</span>
+                    </div>
+                    <div class="flex-grow">
+                        <h4 class="font-bold text-gray-900 mb-1">[웹사이트 기능 개선] 1월 5일 회의 후속 과제</h4>
+                        <p class="text-sm text-gray-700 mb-2">가입 프로세스 간소화, 가입 경로 파악 기능, 마이페이지 개편, 타사 투자 현황 분석</p>
+                        <div class="flex gap-4 text-xs">
+                            <span><strong>담당:</strong> 미정 (개발/기획팀)</span>
+                            <span><strong>마감:</strong> TBD</span>
+                            <span class="px-2 py-1 bg-white rounded border border-gray-300">
+                                <input type="checkbox" class="mr-1"> 진행 중
+                            </span>
+                        </div>
+                        <div class="mt-2 text-xs bg-white p-2 rounded border border-green-300">
+                            <strong>참고:</strong> 1월 5일 회의에서 논의된 중장기 개선 과제 - 별도 일정 수립 필요
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 메모/기타 -->
+        <div class="bg-white rounded-lg shadow-md p-6">
+            <h3 class="text-2xl font-bold text-blue-900 mb-4 border-b-2 border-blue-900 pb-2">
+                📝 메모 및 특이사항
+            </h3>
+            
+            <div class="space-y-4">
+                <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4 rounded">
+                    <h4 class="font-bold text-gray-900 mb-2">🔍 핵심 인과관계</h4>
+                    <ul class="list-disc list-inside space-y-1 text-sm text-gray-700">
+                        <li><strong>관리자 페이지 오류 원인 미표시</strong> → 고객 응대 시 매번 페이게이트 전화 문의 → <strong>대응 시간 지연 및 비효율</strong></li>
+                        <li><strong>실시간 가입 알림 부재</strong> → 가입 중단 즉시 감지 불가 → <strong>해피콜 골든타임 상실</strong></li>
+                        <li><strong>인증 문자 안내 부족</strong> → 피싱 오인 → <strong>정상 프로세스 중단</strong></li>
+                        <li><strong>계좌 정지 등 특수 사례</strong> → 표준 프로세스로 처리 불가 → <strong>개별 우회 방안 필요</strong></li>
+                    </ul>
+                </div>
+
+                <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
+                    <h4 class="font-bold text-gray-900 mb-2">💡 전략적 시사점</h4>
+                    <ul class="list-disc list-inside space-y-1 text-sm text-gray-700">
+                        <li><strong>데이터 시효성:</strong> 가입 중단 후 3개월 경과 시 실효성 급감 → 신속한 재접촉이 전환율 핵심</li>
+                        <li><strong>시스템 자동화:</strong> 실시간 알림 + 오류 코드 자동 표시 → 인력 의존도 감소 및 대응 속도 향상</li>
+                        <li><strong>UX 개선:</strong> 사용자 혼란 요소(피싱 오인) 제거만으로도 이탈률 개선 가능</li>
+                    </ul>
+                </div>
+
+                <div class="bg-red-50 border-l-4 border-red-500 p-4 rounded">
+                    <h4 class="font-bold text-gray-900 mb-2">⚠️ 리스크 및 주의사항</h4>
+                    <ul class="list-disc list-inside space-y-1 text-sm text-gray-700">
+                        <li><strong>페이게이트 협조 불확실성:</strong> 오류 코드 공유 요청에 대한 거부 가능성 → 대체 방안 준비 필요</li>
+                        <li><strong>유현주 고객 사례:</strong> 계좌 정지 = 금융사고 연루 가능성 → 컴플라이언스 검토 후 진행</li>
+                        <li><strong>닥터지엠 제휴:</strong> 미온적 반응 지속 시 기회비용 고려하여 철수 판단 필요</li>
+                    </ul>
+                </div>
+
+                <div class="bg-green-50 border-l-4 border-green-500 p-4 rounded">
+                    <h4 class="font-bold text-gray-900 mb-2">✨ 향후 검토 아이디어</h4>
+                    <ul class="list-disc list-inside space-y-1 text-sm text-gray-700">
+                        <li>가입 중단자 재유치 캠페인 성과 측정 → A/B 테스트로 문자 vs 유선 효과 비교</li>
+                        <li>실시간 알림 시스템 구축 시 단순 알림을 넘어 자동 응답 스크립트 제공 검토</li>
+                        <li>계좌 정지 등 특수 사례 대응 매뉴얼 작성 → 향후 유사 케이스 발생 시 신속 처리</li>
+                        <li>법인영업(닥터지엠) 대안 타겟 발굴 → 동일 세그먼트 내 다른 자산운용사 접촉</li>
+                    </ul>
+                </div>
+
+                <div class="bg-purple-50 border-l-4 border-purple-500 p-4 rounded">
+                    <h4 class="font-bold text-gray-900 mb-2">🔗 전일(1월 5일) 회의 연계사항</h4>
+                    <ul class="list-disc list-inside space-y-1 text-sm text-gray-700">
+                        <li><strong>가입 프로세스 개선:</strong> 1월 5일 논의된 '논스톱 프로세스' 구축과 연계 - 실시간 알림 및 오류 코드 개선이 핵심 기반</li>
+                        <li><strong>3월 프로모션 준비:</strong> 재유치 캠페인 성과가 프로모션 전략 수립에 참고 데이터로 활용 가능</li>
+                        <li><strong>담당자 명확화:</strong> 문현준 과장(마케팅), 문현석 과장(개발/기획)으로 역할 분담 완료</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Items 요약 -->
+        <div class="bg-gradient-to-r from-blue-100 to-blue-50 rounded-lg shadow-md p-6 mt-6">
+            <h3 class="text-xl font-bold text-blue-900 mb-4">📌 Action Items 요약</h3>
+            <div class="grid md:grid-cols-3 gap-4">
+                <div class="bg-white p-4 rounded-lg shadow">
+                    <div class="text-xs text-gray-500 mb-1">문현준 과장</div>
+                    <div class="font-bold text-sm text-gray-900">최근 3개월 가입 중단자 재유치</div>
+                    <div class="text-xs text-red-600 mt-2">⏰ 1월 중순까지</div>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow">
+                    <div class="text-xs text-gray-500 mb-1">문현석 과장</div>
+                    <div class="font-bold text-sm text-gray-900">페이게이트 오류 코드 요청 + 실시간 알림 구현</div>
+                    <div class="text-xs text-orange-600 mt-2">⏰ 1월 중순~말</div>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow">
+                    <div class="text-xs text-gray-500 mb-1">개발팀</div>
+                    <div class="font-bold text-sm text-gray-900">인증 안내 문구 추가 + 1/5 회의 후속 과제</div>
+                    <div class="text-xs text-blue-600 mt-2">⏰ 1월 중순~TBD</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="mt-6 text-center text-sm text-gray-500">
+            <p>본 문서는 펀펀딩 내부 회의록을 기반으로 작성된 업무 팩트시트입니다.</p>
+            <p class="mt-1">작성일: 2026년 1월 6일 | 문서 관리자: 수석 서기</p>
+        </div>
+    </div>
+
+    <script>
+        // 편집 가능한 요소들
+        const editableSelectors = [
+            'h1', 'h2', 'h3', 'h4', 'p', 'td', 'li', 'span:not(.inline-block)',
+            'div.text-sm', 'div.font-bold'
+        ];
+
+        // 편집 모드 토글
+        const editToggle = document.getElementById('editModeToggle');
+        let editableElements = [];
+
+        editToggle.addEventListener('change', function() {
+            if (this.checked) {
+                enableEditMode();
+            } else {
+                disableEditMode();
+            }
+        });
+
+        function enableEditMode() {
+            // 모든 텍스트 요소를 편집 가능하게 설정
+            editableSelectors.forEach(selector => {
+                document.querySelectorAll(selector).forEach(el => {
+                    if (!el.querySelector('input') && !el.querySelector('button')) {
+                        el.contentEditable = true;
+                        el.classList.add('editable');
+                        editableElements.push(el);
+                    }
+                });
+            });
+
+            // 자동 저장 활성화
+            editableElements.forEach(el => {
+                el.addEventListener('blur', autoSave);
+            });
+
+            showNotification('✏️ 편집 모드 활성화됨', 'success');
+        }
+
+        function disableEditMode() {
+            editableElements.forEach(el => {
+                el.contentEditable = false;
+                el.classList.remove('editable');
+                el.removeEventListener('blur', autoSave);
+            });
+            editableElements = [];
+            showNotification('🔒 편집 모드 비활성화됨', 'info');
+        }
+
+        // 자동 저장 (로컬스토리지)
+        function autoSave() {
+            const content = document.documentElement.outerHTML;
+            localStorage.setItem('funfunding_meeting_2026_01_06', content);
+        }
+
+        // 파일로 저장
+        function saveToFile() {
+            const content = document.documentElement.outerHTML;
+            const blob = new Blob([content], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'funfunding_meeting_2026_01_06_수정본.html';
+            a.click();
+            URL.revokeObjectURL(url);
+            showNotification('💾 파일 저장 완료!', 'success');
+        }
+
+        // 알림 표시
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-32 right-20 px-6 py-3 rounded-lg shadow-lg text-white font-semibold z-50 ${
+                type === 'success' ? 'bg-green-500' : 'bg-blue-500'
+            }`;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                notification.style.transition = 'opacity 0.5s';
+                setTimeout(() => notification.remove(), 500);
+            }, 2000);
+        }
+
+        // 페이지 로드 시 저장된 내용 복원 (선택사항)
+        window.addEventListener('load', function() {
+            const saved = localStorage.getItem('funfunding_meeting_2026_01_06');
+            if (saved && confirm('이전에 수정한 내용이 있습니다. 복원하시겠습니까?')) {
+                document.documentElement.innerHTML = new DOMParser()
+                    .parseFromString(saved, 'text/html')
+                    .documentElement.innerHTML;
+            }
+        });
+
+        // Ctrl+S로 저장
+        document.addEventListener('keydown', function(e) {
+            if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+                e.preventDefault();
+                saveToFile();
+            }
+        });
+    </script>
+</body>
+</html>
